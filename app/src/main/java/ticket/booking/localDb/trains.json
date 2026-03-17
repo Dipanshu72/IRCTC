@@ -1,0 +1,44 @@
+[
+  {
+
+      "train_id": "bacs",
+      "train_no" : 12345,
+      "seats": [
+        [0,0,0,0,0,0],
+        [0,0,0,0,0,0],
+        [0,0,0,0,0,0],
+        [0,0,0,0,0,0]
+      ],
+      "stations_times":{
+        "Patna": "13:50:00",
+        "Motihari": "13:50:00",
+        "Delhi": "13:50:00"
+      },
+      "stations": [
+        "Patna",
+        "Motihari",
+        "Delhi"
+      ]
+    },
+  {
+      "train_id": "ascf",
+      "train_no" : 6789,
+      "seats": [
+        [0,0,0,0,0,0],
+        [0,0,0,0,0,0],
+        [0,0,0,0,0,0],
+        [0,0,0,0,0,0]
+      ],
+    "stations_times":{
+      "Patna": "13:50:00",
+      "Motihari": "13:50:00",
+      "Delhi": "13:50:00"
+    },
+    "stations": [
+      "Patna",
+      "Motihari",
+      "Delhi"
+    ]
+
+  }
+]
