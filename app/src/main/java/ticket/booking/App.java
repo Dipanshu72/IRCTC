@@ -3,19 +3,119 @@
  */
 package ticket.booking;
 
-import org.example.list.LinkedList;
+import ticket.booking.entities.Train;
+import ticket.booking.entities.User;
+import ticket.booking.services.UserBookingServices;
+import ticket.booking.utils.UserServiceUtil;
 
-import static org.example.utilities.StringUtils.join;
-import static org.example.utilities.StringUtils.split;
-import static ticket.booking.MessageUtils.getMessage;
-
-import org.apache.commons.text.WordUtils;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.util.UUID;
 
 public class App {
-    public static void main(String[] args) {
-        LinkedList tokens;
-        tokens = split(getMessage());
-        String result = join(tokens);
-        System.out.println(WordUtils.capitalize(result));
+    public static void main(String[] args) throws IOException {
+
+
+        System.out.println("running traim booking system");
+        Scanner sc = new Scanner(System.in);
+        int option =0;
+        UserBookingServices userBookingServices;
+
+        try {
+            userBookingServices = new UserBookingServices();
+        } catch (IOException e) {
+            System.out.println("There is smething wrong");
+            return;
+        }
+        while(option!=7){
+            System.out.println("Choose one of the following:" );
+            System.out.println("1. Sign up");
+            System.out.println("2. Login");
+            System.out.println("3. Fetch Bookings");
+            System.out.println("4. Search Train");
+            System.out.println("5. Book a Seat");
+            System.out.println("6. Cancel My Booking");
+            System.out.println("7. Exit the application ");
+            try {
+                option = sc.nextInt();
+            } catch (Exception e) {
+                System.out.println("Invalid input, please enter a number");
+                sc.nextLine(); // clear the buffer
+                continue;
+            }
+            switch (option){
+                case 1:
+                    System.out.println("Enter your username: ");
+                    String username = sc.next();
+                    System.out.println("Enter your password: ");
+                    String password = sc.next();
+
+                    User userToSignUp = new User(username, password,
+                            UserServiceUtil.hashPassword(password),
+                            new ArrayList<>(), UUID.randomUUID().toString());
+                    if(userBookingServices.signup(userToSignUp)){
+                        System.out.println("Signup successful");
+                    } else {
+                        System.out.println("Signup failed");
+                    }
+                    break;
+
+                case 2:
+                    System.out.println("Enter your username: ");
+                    String loginUsername = sc.next();
+                    System.out.println("Enter your password: ");
+                    String loginPassword = sc.next();
+
+                    User userToLogin = new User(loginUsername, loginPassword,
+                            UserServiceUtil.hashPassword(loginPassword),
+                            new ArrayList<>(), UUID.randomUUID().toString());
+
+                    if(userBookingServices.loginUser(userToLogin)){
+                        System.out.println("Login successful");
+                    } else {
+                        System.out.println("Invalid credentials");
+                    }
+                    break;
+                case 3:
+                    System.out.println("Fetch Booking");
+                    userBookingServices.fetchBooking();
+                    break;
+
+                case 4:
+                    System.out.println("Type source Station");
+                    String sourceStation = sc.next();
+                    System.out.println("Type destination Station");
+                    String destinationStation = sc.next();
+                    List<Train> trains = userBookingServices.getTrains(sourceStation,destinationStation);
+                    if(trains.isEmpty()){
+                        System.out.println("No trains found");
+                    } else {
+                        System.out.println("Available trains:");
+                        for(Train t : trains){
+                            System.out.println("Train ID: " + t.getTrainId() + ", Train No: " + t.getTrainNo());
+                        }
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Book a Seat");
+                    System.out.println("Feature not implemented yet");
+                    break;
+
+                case  6:
+                    System.out.println("Cancel My Booking");
+                    System.out.println("Feature not implemented yet");
+                    break;
+                case 7:
+                    System.out.println("Exit the application ");
+
+
+
+
+            }
+        }
+
     }
 }
